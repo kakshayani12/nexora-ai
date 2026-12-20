@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --nx-accent: #2563eb;
+  --app-accent-2: #0ea5e9;
+  --app-bg: #f6f8fb;
+  --app-sidebar: #ffffff;
+  --app-card: #ffffff;
+  --app-subtle: #f8fafc;
+  --app-border: #e2e8f0;
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nx-accent);
+  outline-offset: 2px;
+}
+
+.nx-accent-bg {
+  background-color: var(--nx-accent);
+}
+
+.nx-accent-bg:hover {
+  filter: brightness(0.92);
+}
+
+.nx-accent-text {
+  color: var(--nx-accent);
+}
+
+.nx-accent-border {
+  border-color: var(--nx-accent);
+}
+
+/* ---------- App-wide Adjustable Dark Mode Layer ----------
+   Applies automatically to the app chrome and every view EXCEPT
+   elements inside [data-dashboard-scoped="true"], allowing each
+   generated dashboard to keep its own independent colour theme. */
+
+html.dark .bg-\[\#F6F8FB\] {
+  background-color: var(--app-bg) !important;
+}
+
+html.dark aside,
+html.dark header {
+  background-color: var(--app-sidebar) !important;
+  border-color: var(--app-border) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-white,
+html.dark :not([data-dashboard-scoped="true"] *).bg-white\/95 {
+  background-color: var(--app-card) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-slate-50,
+html.dark :not([data-dashboard-scoped="true"] *).bg-slate-50\/50,
+html.dark :not([data-dashboard-scoped="true"] *).bg-slate-100,
+html.dark :not([data-dashboard-scoped="true"] *).bg-slate-100\/80 {
+  background-color: var(--app-subtle) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-blue-50,
+html.dark :not([data-dashboard-scoped="true"] *).bg-blue-50\/50,
+html.dark :not([data-dashboard-scoped="true"] *).bg-blue-50\/70 {
+  background-color: color-mix(in srgb, var(--nx-accent) 16%, transparent) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-blue-600 {
+  background-color: var(--nx-accent) !important;
+  color: #ffffff !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).hover\:bg-blue-700:hover {
+  filter: brightness(0.92);
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).text-blue-600,
+html.dark :not([data-dashboard-scoped="true"] *).text-blue-700 {
+  color: var(--nx-accent) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).border-blue-200,
+html.dark :not([data-dashboard-scoped="true"] *).border-blue-300,
+html.dark :not([data-dashboard-scoped="true"] *).border-blue-400,
+html.dark :not([data-dashboard-scoped="true"] *).border-blue-500,
+html.dark :not([data-dashboard-scoped="true"] *).border-blue-600 {
+  border-color: var(--nx-accent) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).text-slate-900,
+html.dark :not([data-dashboard-scoped="true"] *).text-slate-800 {
+  color: var(--app-text) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).text-slate-700,
+html.dark :not([data-dashboard-scoped="true"] *).text-slate-600,
+html.dark :not([data-dashboard-scoped="true"] *).text-slate-500,
+html.dark :not([data-dashboard-scoped="true"] *).text-slate-400 {
+  color: var(--app-text-muted) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).border-slate-100,
+html.dark :not([data-dashboard-scoped="true"] *).border-slate-200,
+html.dark :not([data-dashboard-scoped="true"] *).border-slate-200\/80,
+html.dark :not([data-dashboard-scoped="true"] *).border-slate-200\/90,
+html.dark :not([data-dashboard-scoped="true"] *).border-slate-300 {
+  border-color: var(--app-border) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).divide-slate-100 > :not(:first-child),
+html.dark :not([data-dashboard-scoped="true"] *).divide-slate-200 > :not(:first-child) {
+  border-color: var(--app-border) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).hover\:bg-slate-50:hover,
+html.dark :not([data-dashboard-scoped="true"] *).hover\:bg-slate-100:hover,
+html.dark :not([data-dashboard-scoped="true"] *).hover\:bg-slate-100\/80:hover {
+  background-color: color-mix(in srgb, var(--app-text) 7%, var(--app-card)) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).hover\:text-slate-900:hover,
+html.dark :not([data-dashboard-scoped="true"] *).hover\:text-slate-700:hover {
+  color: var(--app-text) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-slate-200 {
+  background-color: var(--app-border) !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+html.dark :not([data-dashboard-scoped="true"] *).border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark :not([data-dashboard-scoped="true"] *).text-amber-600,
+html.dark :not([data-dashboard-scoped="true"] *).text-amber-700 {
+  color: #fcd34d !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+html.dark :not([data-dashboard-scoped="true"] *).border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+html.dark :not([data-dashboard-scoped="true"] *).text-rose-600,
+html.dark :not([data-dashboard-scoped="true"] *).text-rose-700,
+html.dark :not([data-dashboard-scoped="true"] *).text-rose-800 {
+  color: #fda4af !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *).bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+html.dark :not([data-dashboard-scoped="true"] *).border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html.dark :not([data-dashboard-scoped="true"] *).text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *) input,
+html.dark :not([data-dashboard-scoped="true"] *) select,
+html.dark :not([data-dashboard-scoped="true"] *) textarea {
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+html.dark :not([data-dashboard-scoped="true"] *) input::placeholder {
+  color: var(--app-text-muted);
+  opacity: 0.7;
+}
+
+html.dark :not([data-dashboard-scoped="true"] *) option {
+  background-color: var(--app-card);
+  color: var(--app-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

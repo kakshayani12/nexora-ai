@@ -1,0 +1,6 @@
+{
+  "name": "analystIQ",
+  "description": "Enterprise AI-powered business data analytics platform for datasets, interactive KPI dashboards, reports, and analytical workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
